@@ -1,0 +1,6 @@
+.DS_Store
+/source/
+/work/
+/exports/
+__pycache__/
+.venv/
