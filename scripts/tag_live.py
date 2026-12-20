@@ -1,4 +1,4 @@
-"""Tag existing live WAVs and MP3s without changing audio, then package the MP3s."""
+"""Tag both editions without changing their audio and package the MP3 albums."""
 import shutil
 import subprocess
 import tempfile
@@ -89,6 +89,8 @@ def package(rows,tmp,folder,album):
         if z.testzip() is not None:
             raise ValueError('Live archive verification failed')
     (tmp/archive.name).replace(archive)
+
+
 def studio():
     rows = tracks()
     folder = OUT/'studio'

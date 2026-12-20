@@ -1,5 +1,9 @@
 # A Very Sami Christmas
 
+**[Play the interactive album](https://sawaizsyed.com/a-very-sami-christmas/)** · [Website and bass analysis guide](docs/website.md)
+
+Switch between live, studio, voice mic and bass mic on all nine songs. Follow the estimated bass line and click a note to replay it. For a first listen, select “Mele Kalikimaka” and choose the banjo solo in Mix analysis.
+
 <img src="artwork/cover.png" width="360" alt="Samantha singing with her upright bass on the illustrated A Very Sami Christmas cover">
 
 **[Studio edition](docs/studio.md)** · **[Cover artwork and prompt](artwork/README.md)** · **[Live mix notes](docs/README.md)**
@@ -8,7 +12,7 @@ The studio experiment uses the original performance with stronger isolation and 
 
 ## Original live edition
 
-Samantha Bank on voice and upright bass, with a guest banjo feature on “Mele Kalikimaka.” Two DJI Mic 3 transmitters captured the set in a busy room. This project turns the six recorder files into **nine live cuts totaling 26:52.95**, plus a pair of aligned, unprocessed tracks for further editing.
+Samantha Bank on voice and upright bass, with Anna on banjo on “Mele Kalikimaka.” Two DJI Mic 3 transmitters captured the set in a busy room. This project turns the six recorder files into **nine live cuts totaling 26:52.95**, plus a pair of aligned, unprocessed tracks for further editing.
 
 **Start with [the listening notes](docs/README.md)** for the medley, guest solo, spoken moments and suggested repairs. [Production instructions](docs/production.md) cover sync, level choices, DAW setup and export checks. These are review mixes. Audience conversation, some adult language and occasional source overloads remain audible.
 
@@ -18,7 +22,7 @@ Samantha Bank on voice and upright bass, with a guest banjo feature on “Mele K
 - `exports/wav/` holds the corresponding 48 kHz, 24-bit mono WAV mixes.
 - `exports/daw/` holds TX01-vocal.wav, TX02-bass.wav and a tab-separated region file. Drop both WAVs at zero. They preserve the welcome, applause and stage talk between songs. Keep playback private when reviewing the offstage conversation at either end.
 
-The renderer creates these paths under `exports/` locally. GitHub stores the recipe, edit decisions and measurements. The original audio, event poster and generated media stay local.
+The renderer creates these paths under `exports/` locally. GitHub hosts the player, song-length MP3s, artwork and production files. Source recordings, original photos, video, poster, WAV masters, full-session audio and ZIPs remain local.
 
 ## Running order
 
@@ -36,7 +40,7 @@ Times start at the first sample of TX01 MIC003, also zero in both DAW files. In 
 | 08 | All I Want for Christmas Is You | 30:12.60 | 34:33.00 | 4:20.40 |
 | 09 | I'll Be High for Christmas (parody, working title) | 35:29.70 | 37:22.00 | 1:52.30 |
 
-I identified the songs from the recorded performances and announcements. Samantha introduces the finale as a parody she wrote. Confirm her preferred title and the guest's credit before publication. The stage photos and phone video date the show to December 19, 2026, consistent with the flyer. The DJI headers say September 2, 2026. The original live exports omit the year, and the studio edition uses 2026.
+I identified the songs from the recorded performances and announcements. Samantha introduces the finale as a parody she wrote. The parody title and spelling of Anna's first name are inferred from the audio. The stage photos and phone video date the show to December 19, 2026, consistent with the flyer. The DJI headers say September 2, 2026. Both editions carry the concert date after the metadata pass.
 
 ## Rebuild from the original import
 
@@ -52,10 +56,14 @@ For an independent check of the raw sample copies, synchronization, fades, level
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install numpy scipy
+.venv/bin/python -m pip install numpy scipy mutagen
 .venv/bin/python scripts/check.py
 ```
 
 The audit writes `exports/audit.csv`. The renderer writes `exports/levels.csv` and `exports/daw/regions.txt`. The checked-in [audit](docs/audit.csv), [levels](docs/levels.csv) and [region labels](docs/regions.txt) record this first pass. Refresh them after approving any revised cuts.
 
 **Archive separately.** Keep a second copy of the complete source directory, including the poster and short tests. A clone alone cannot restore the performance.
+
+## Refresh both editions and the website
+
+After preparing the aligned live files above, follow the [studio workflow](docs/studio.md), then run the [tagging and web build steps](docs/website.md#rebuild). The mastering scripts produce intermediate tags. Finish with the tagging pass to restore all credits, artwork and both ZIPs after a rerender.

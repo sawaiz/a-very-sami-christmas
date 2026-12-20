@@ -43,7 +43,7 @@ The bass begins around **17:30**, with a spoken dedication over the intro. The s
 
 ### 06 · Mele Kalikimaka
 
-The guest is introduced on banjo around **21:02–21:22**. The name sounds like Anna. Confirm the spelling with Samantha. The cut skips a false count around **22:00** and keeps the successful count-in. The banjo takes the lead around **23:13–23:45**, roughly **1:07–1:39** into the cut. Listen to the unfiltered TX02 there. Its clearer pick attack can help the guest come forward. There is no separate banjo mic. The guest acknowledgement near **24:25** is available in the full pair if desired.
+The guest is introduced on banjo around **21:02–21:22**. Samantha asks listeners to call her Anna and repeats the name in the closing thanks around 24:25. The spelling is inferred from speech. No surname is audible. The cut skips a false count around **22:00** and keeps the successful count-in. The banjo takes the lead around **23:13–23:45**, roughly **1:07–1:39** into the cut. Listen to the unfiltered TX02 there. Its clearer pick attack can help the guest come forward. There is no separate banjo mic. The guest acknowledgement near **24:25** is available in the full pair if desired.
 
 ### 07 · Have Yourself a Merry Little Christmas
 
