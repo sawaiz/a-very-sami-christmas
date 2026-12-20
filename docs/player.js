@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const audio=$('audio'), seek=$('seek'), canvas=$('waveform'), ctx=canvas.getContext('2d');
 const labels=['E','A','D','G'], names=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const cues=[
- [24,'Hear the voice enter','The upright sets the pulse on its own. Listen for the change in room sound as Samantha starts to sing.'],
+ [31,'Hear the voice enter','The upright sets the pulse on its own. Listen for the change in room sound as Samantha starts to sing.'],
  [73,'Compare the big vocal','The bass and voice both hit the recorder ceiling during the refrain. The two microphones give different perspectives on the same strong notes.'],
  [74,'Play the punchline','The bass leaves room for a spoken joke, then leads straight back into the verse.'],
  [65,'Play the first switch','The reindeer roll call gives way to Rockin’ Around the Christmas Tree. Follow the bass as the melody changes above it.'],
@@ -17,8 +17,9 @@ let album=[],index=0,mode='live',speed=1,selected=-1,previousState='',lastDraw=-
 const track=()=>album[index], version=()=>track()[mode];
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const note=m=>names[m%12]+(Math.floor(m/12)-1);
-const timeLive=t=>index===7 && mode==='studio' && t>=59.2?t+11.38:t;
-const timeLocal=t=>index===7 && mode==='studio' && t>=59.2?Math.max(59.2,t-11.38):t;
+const edited=()=>mode==='studio'||mode==='remix';
+const timeLive=t=>index===7 && edited() && t>=59.2?t+11.38:t;
+const timeLocal=t=>index===7 && edited() && t>=59.2?Math.max(59.2,t-11.38):t;
 let pending=null, visibleNotes=[];
 const cursor=()=>pending??audio.currentTime;
 function seekTo(t){
@@ -37,10 +38,16 @@ function seekTo(t){
   }
 }
 function start(){
+  if(audio.error){
+    const t=cursor();
+    audio.load();
+    seekTo(t);
+  }
   $('status').textContent='';
   audio.play().catch(e=>{if(e.name!=='AbortError')$('status').textContent='Playback unavailable. Press play to retry.'});
 }
 function go(t,play=false){
+  score.resetLoop();
   seekTo(Math.max(0,Math.min(t,version().duration-.03)));
   if(play) start();
   update();
@@ -59,11 +66,19 @@ function load(i,k,t,playing){
   $('status').textContent='';
   seek.max=d;
   document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k));
+  $('editionNote').textContent=({
+    live:'Live performance with the room and applause',
+    studio:'Studio · Less room sound and shorter endings',
+    remix:'Studio II · Separated voice and bass, gently remastered',
+    voice:'Strap microphone · Voice with bass and room spill',
+    bass:'Bridge microphone · Upright bass with voice and room spill'
+  })[mode];
   pending=null;audio.onloadedmetadata=null;
   audio.src='album/'+r.id+'-'+mode+'.mp3';
   audio.defaultPlaybackRate=speed;
   audio.playbackRate=speed;
-  visibleNotes=r.notes.filter(n=>n[0]<timeLive(d) && !(index===7 && mode==='studio' && n[0]>=59.2 && n[0]<70.58));
+  visibleNotes=r.notes.filter(n=>n[0]<timeLive(d) && !(index===7 && edited() && n[0]>=59.2 && n[0]<70.58));
+  score.load();
   seekTo(p);
   if(playing) start();
   drawList(); analysis(); update();
@@ -87,11 +102,14 @@ function analysis(){
   $('story').textContent=c[2];
   $('cue').textContent=c[1]+' · '+fmt(c[0]);
   $('cue').onclick=()=>{go(c[0],true);$('album').scrollIntoView()};
+  const comparison=mode==='remix'?r.remix:r.studio;
+  const edition=mode==='remix'?'Studio II':'Studio';
+  $('legendEdition').textContent=$('tableEdition').textContent=edition;
   const bands=['35','90','180','350','700','1.4k','2.8k','5.6k','11.2k'];
   const desc=[];
   $('spectrum').replaceChildren(...r.live.bands.map((v,i)=>{
-    const bin=document.createElement('div'), s=r.studio.bands[i];
-    bin.title=bands[i]+'–'+bands[i+1]+' Hz · Live '+v+' dBFS · Studio '+s+' dBFS';
+    const bin=document.createElement('div'), s=comparison.bands[i];
+    bin.title=bands[i]+'–'+bands[i+1]+' Hz · Live '+v+' dBFS · '+edition+' '+s+' dBFS';
     desc.push(bin.title);
     for(const n of [v,s]){
       const bar=document.createElement('i');
@@ -101,8 +119,8 @@ function analysis(){
   }));
   $('spectrum').setAttribute('aria-label',desc.join('. '));
   $('metrics').innerHTML=[['Duration','duration',''],['Loudness','lufs',' LUFS'],['True peak','peak',' dBTP'],['Loudness range','range',' LU']].map(([label,key,unit])=>
-    '<tr><td>'+label+'</td>'+[r.live,r.studio].map(x=>'<td>'+(key==='duration'?fmt(x.duration):x[key].toFixed(1))+unit+'</td>').join('')+'</tr>').join('');
-  $('mixNote').textContent='Measurements use the WAV masters. The studio edit reduces room sound, trims applause and brings the voice forward. Each mic also picks up the other instrument and the audience.';
+    '<tr><td>'+label+'</td>'+[r.live,comparison].map(x=>'<td>'+(key==='duration'?fmt(x.duration):x[key].toFixed(1))+unit+'</td>').join('')+'</tr>').join('');
+  $('mixNote').textContent='Measurements use the WAV masters. Both studio mixes trim the applause. Studio II separates the voice and bass, then recombines them with gentle EQ and compression. Some audience sound and processing artifacts remain.';
 }
 function drawWave(progress){
   const w=canvas.clientWidth,h=canvas.clientHeight,scale=window.devicePixelRatio||1;
@@ -162,6 +180,7 @@ function guide(t){
 function update(){
   if(!album.length)return;
   const t=cursor();
+  score.draw(t);
   seek.value=t;seek.setAttribute('aria-valuetext',fmt(t));
   $('elapsed').textContent=fmt(t);
   drawWave(t/version().duration); guide(timeLive(t));
@@ -172,28 +191,31 @@ function animate(){
   if(!audio.paused)frame=requestAnimationFrame(animate);
 }
 function reflect(){
-  $('play').setAttribute('aria-label',audio.paused?'Play':'Pause');
-  $('play').firstElementChild.firstElementChild.setAttribute('href',audio.paused?'#playIcon':'#pauseIcon');
+  for(const id of ['play','scorePlay']){
+    $(id).setAttribute('aria-label',audio.paused?'Play':'Pause');
+    $(id).querySelector('use').setAttribute('href',audio.paused?'#playIcon':'#pauseIcon');
+  }
   previousState='';cancelAnimationFrame(frame);animate();
 }
 function init(data){
   album=data;
-  for(const key of ['voice','bass','live','studio']){
+  for(const key of ['voice','bass','live','studio','remix']){
     const b=document.querySelector('[data-key="'+key+'"]');
     b.onclick=()=>switchMode(key);
   }
   audio.onplay=audio.onpause=reflect;
-  audio.onended=()=>load(index+1,mode,0,true);
+  audio.onended=()=>{if(!score.repeatEnd())load(index+1,mode,0,true)};
   audio.onseeked=update;
   audio.onerror=()=>{$('status').textContent='Audio failed to load. Select another recording or retry.'};
   $('prev').onclick=()=>load(index-1,mode,0,!audio.paused);
   $('next').onclick=()=>load(index+1,mode,0,!audio.paused);
+  score.init();
   $('play').disabled=false;
   $('play').onclick=()=>audio.paused?start():audio.pause();
-  $('repeat').onclick=()=>{audio.loop=!audio.loop;$('repeat').setAttribute('aria-pressed',audio.loop)};
+  $('repeat').onclick=()=>{score.resetLoop();audio.loop=!audio.loop;$('repeat').setAttribute('aria-pressed',audio.loop)};
   $('speed').onclick=()=>{
     speed=({1:.75,.75:.5,.5:1.25,1.25:1})[speed];
-    audio.playbackRate=speed;$('speed').textContent=speed+'×';
+    audio.playbackRate=speed;$('scoreSpeed').textContent=$('speed').textContent=speed+'×';
     $('speed').setAttribute('aria-label','Playback speed '+speed+' times');
   };
   seek.oninput=()=>go(+seek.value);
@@ -210,4 +232,11 @@ function init(data){
   window.onresize=()=>{lastDraw=selected=-1;update()};
   load(0,'live',0,false);
 }
-fetch('album/tracks.json').then(r=>r.json()).then(init).catch(e=>{$('status').textContent='Unable to open the album. Please reload.';console.error(e)});
+Promise.all(['tracks.json','guide.json','lines.txt'].map(async file=>{
+  const response=await fetch('album/'+file);
+  if(!response.ok)throw Error(file);
+  return file.endsWith('.txt')?response.text():response.json();
+})).then(([tracks,guide,text])=>{
+  const lyrics=score.parse(text);
+  init(tracks.map((r,i)=>({...r,...guide[i],lines:lyrics[r.id]})));
+}).catch(e=>{$('status').textContent='Unable to open the album. Please reload.';console.error(e)});

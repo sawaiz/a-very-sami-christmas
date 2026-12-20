@@ -24,11 +24,11 @@ button,input{cursor:pointer;touch-action:manipulation}
 button{color:inherit;background:none;border:0;padding:0;font:inherit;font-weight:600}
 button:disabled{opacity:.5}
 button:focus-visible,a:focus-visible,.wave:focus-within{outline:3px solid #e99940;outline-offset:3px}
-.choices{display:grid;grid-template-columns:repeat(4,1fr);border-radius:8px;overflow:hidden;border:1px solid #ffe2ab87}
+.choices{display:grid;grid-template-columns:repeat(5,1fr);border-radius:8px;overflow:hidden;border:1px solid #ffe2ab87}
 .choices button{padding:10px 0;font-size:15px;box-shadow:inset -1px 0 #ffe2ab52}
 .choices button:hover,.sequence button:hover{background:#ffde9a22}
 .choices [aria-pressed=true],.choices [aria-pressed=true]:hover{background:var(--cream);color:var(--ink)}
-.wave{height:74px;margin-top:22px;position:relative}
+.wave{height:74px;margin-top:7px;position:relative}
 .wave canvas,.wave input{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .wave input{opacity:0}
 .times,.fine{font-size:14px;font-variant-numeric:tabular-nums}
@@ -92,6 +92,46 @@ footer{padding:42px 0;gap:20px}
 footer h2{font-style:italic}
 footer p{margin:9px 0}
 @media(max-width:850px){.hero{gap:5%;grid-template-columns:39% 1fr}.wrap{width:92%}.choices button{font-size:14px}.lower{gap:5%}.sequence{gap:10px}#tracklist button{font-size:16px}.info{width:25%}}
-@media(max-width:700px){header .wrap{padding:15px 0}.brand{font-size:23px;gap:6px}.brand svg{width:25px;height:29px}nav{gap:15px;font-size:14px}nav a:nth-child(2){display:none}.hero,.lower{display:block}.art{width:min(65%,315px);margin-bottom:28px}.hero{text-align:center;padding:25px 0}.sub{font-size:16px;margin-bottom:18px}h1{font-size:44px;margin:5px 0}h1.long{font-size:34px}.wave{height:55px;margin-top:11px}.primary{gap:12px}#play{width:58px;height:58px}.board{display:block;margin-top:15px}.info{width:100%;display:flex;gap:18px;justify-content:center;align-items:center;padding:9px}.info strong{font-size:33px}#diagram{height:165px}.letter{font-size:13px}#marker{width:25px;height:25px;font-size:15px}#bass{padding:22px 0}.sequence .caps{display:none}.sequence button{min-width:40px}.lower{padding:32px 0}#mix{margin-top:36px}.lower h2{margin-bottom:14px}footer{display:block;padding:28px 0}#how{font-size:13px}#how span{margin-left:1px}.heading h2{font-size:29px}.wrap{width:90%}}
+@media(max-width:700px){header .wrap{padding:15px 0}.brand{font-size:23px;gap:6px}.brand svg{width:25px;height:29px}nav{gap:15px;font-size:14px}nav a:nth-child(3){display:none}.hero,.lower{display:block}.art{width:min(65%,315px);margin-bottom:28px}.hero{text-align:center;padding:25px 0}.sub{font-size:16px;margin-bottom:18px}h1{font-size:44px;margin:5px 0}h1.long{font-size:34px}.wave{height:55px;margin-top:11px}.primary{gap:12px}#play{width:58px;height:58px}.board{display:block;margin-top:15px}.info{width:100%;display:flex;gap:18px;justify-content:center;align-items:center;padding:9px}.info strong{font-size:33px}#diagram{height:165px}.letter{font-size:13px}#marker{width:25px;height:25px;font-size:15px}#bass{padding:22px 0}.sequence .caps{display:none}.sequence button{min-width:40px}.lower{padding:32px 0}#mix{margin-top:36px}.lower h2{margin-bottom:14px}footer{display:block;padding:28px 0}#how{font-size:13px}#how span{margin-left:1px}.heading h2{font-size:29px}.wrap{width:90%}}
 @media(max-width:385px){.brand{font-size:21px}nav{gap:9px;font-size:13px}.brand svg{display:none}.heading h2{font-size:26px}.info{gap:9px}.choices button{font-size:13px}}
 @media(max-width:700px){#marker.open{height:20px;width:20px}.letter{left:.4%}.string{left:7.4%}#diagram{margin-left:6px}.sequence button{min-height:44px}}
+#score{border-top:1px solid var(--rule);padding:30px 0 24px}
+.practice,.practice button,.sheetTop,.reading{display:flex;align-items:center}
+.practice{gap:10px}
+.practice button{border:1px solid var(--rule);border-radius:24px;padding:0 12px;height:40px;min-width:44px;justify-content:center;gap:6px;font-size:14px}
+.practice svg{height:20px;width:20px;fill:currentColor}
+.practice button:hover,#phrase[aria-pressed=true]{color:var(--ink);background:var(--gold)}
+#scorePlay{background:var(--red);color:white;min-width:40px;padding:0 9px;border:0}
+.sheet{border-radius:10px;background:linear-gradient(112deg,#fff1ce,#fce1b2);color:var(--ink);margin:22px 0 8px;overflow:hidden;box-shadow:0 5px 0 #031e20}
+.sheetTop,.reading{justify-content:space-between;gap:16px}
+.sheetTop{padding:14px 21px 10px}
+#sheetTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vocalPitch{color:var(--rust);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.music{position:relative;margin:0 12px}
+#staff{display:block;width:100%;height:218px;cursor:crosshair}
+#scoreSeek{position:absolute;inset:0;opacity:0;width:100%;pointer-events:none}
+.music:focus-within,.sheet button:focus-visible{outline:2px solid var(--rust)}
+.lyrics{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;border-top:1px solid #07363642;min-height:110px;text-align:center;padding:11px 0;background:#fff2d54a}
+.lyrics>button{font:40px Georgia,serif;height:64px}
+.lyrics button:hover{color:var(--rust)}
+#nowLine,#upLine{display:block;width:100%}
+#nowLine{font:italic clamp(24px,2.7vw,34px)/1.16 Baskerville,Georgia,serif;color:var(--rust)}
+#upLine{margin-top:5px;font-weight:500;min-height:24px}
+#showLines{white-space:nowrap;color:var(--gold);font-size:15px}
+#allLines{max-height:300px;overflow:auto;position:relative;overscroll-behavior:contain}
+#allLines button{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;padding:9px 5px;border-bottom:1px solid var(--rule)}
+#allLines button:hover,#allLines button[aria-current]{color:var(--gold);background:#ffffff0b}
+#allLines small{min-width:44px;font-variant-numeric:tabular-nums}
+@media(max-width:850px){.choices button{font-size:13px}.practice{gap:6px}nav{gap:16px}}
+@media(max-width:700px){
+header .wrap{flex-direction:column;gap:12px}nav{font-size:14px;gap:18px}nav a:nth-child(3){display:block}
+#score{padding-top:22px}.practice button{padding:0 8px;font-size:13px}#phrase svg{display:none}
+.sheet{margin-top:16px}.sheetTop{padding:12px 10px;gap:8px}#sheetTitle{font-size:11px;letter-spacing:.08em}#vocalPitch{font-size:13px}
+.music{margin:0 4px}.lyrics{grid-template-columns:34px 1fr 34px;min-height:152px}
+#nowLine{font-size:23px}#upLine{font-size:14px}.reading{align-items:baseline}.reading .fine{font-size:13px}
+}
+@media(max-width:460px){
+#score .heading{flex-wrap:wrap;gap:8px}.practice{gap:4px}.practice button{min-width:37px}.choices button{font-size:12px}
+nav{gap:12px;font-size:13px}.choices{grid-template-columns:.75fr .9fr 1.08fr 1.2fr 1.16fr}
+}
+@media(max-width:365px){#score .heading{flex-direction:column}nav{gap:9px;font-size:12px}.choices button{font-size:11px}}

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Very Sami Christmas · Samantha Bank</title>
-<meta name="description" content="Listen to Samantha Bank on vocals and upright bass in Berlin. Switch between four recordings and follow the bass line, pluck by pluck.">
-<meta name="theme-color" content="#062f32"><meta property="og:image" content="https://sawaiz.github.io/a-very-sami-christmas/album/cover.jpg">
-<link rel="icon" href="album/cover.jpg"><link rel="stylesheet" href="sleeve.css">
-<script src="player.js" defer></script>
+<meta name="description" content="Listen to Samantha Bank on vocals and upright bass in Berlin. Switch between five recordings and follow the scrolling score, lyrics and upright bass.">
+<meta name="theme-color" content="#062f32"><meta property="og:image" content="https://sawaizsyed.com/a-very-sami-christmas/album/cover.jpg">
+<link rel="icon" href="album/cover.jpg"><link rel="stylesheet" href="sleeve.css?v=2">
+<script src="score.js?v=2" defer></script>
+<script src="player.js?v=2" defer></script>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -16,7 +17,7 @@
 <symbol id="repeatIcon" viewBox="0 0 24 24"><path d="M16 3l3 3-3 3M5 14V9a3 3 0 013-3h11M8 21l-3-3 3-3m11-5v5a3 3 0 01-3 3H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <header><div class="wrap"><a class="brand" href="#album"><svg viewBox="0 0 42 38" aria-hidden="true"><path fill="currentColor" d="M3 36C25 25 26 4 15 4Q6 4 5 13C10 6 18 13 13 19C8 24 1 19 2 12Q4 1 16 1C35 1 35 26 3 37Z"/><circle fill="currentColor" cx="36" cy="10" r="2.8"/><circle fill="currentColor" cx="36" cy="21" r="2.8"/></svg>Samantha Bank</a>
-<nav><a href="#set">Tracks</a><a href="#bass">Bass guide</a><a href="#mix">Mix analysis</a></nav></div></header>
+<nav><a href="#set">Tracks</a><a href="#score">Score &amp; lyrics</a><a href="#bass">Bass guide</a><a href="#mix">Mix analysis</a></nav></div></header>
 <main id="album">
 <section class="wrap hero" aria-label="Album player">
 <div class="art"><img src="album/cover.jpg" alt="A Very Sami Christmas by Samantha Bank. Illustrated sleeve showing Samantha singing and playing upright bass." width="1254" height="1254"></div>
@@ -25,8 +26,9 @@
 <h1 id="title">Last Christmas</h1>
 <p class="sub">A Very Sami Christmas <span>•</span> 2026</p>
 <div class="choices" aria-label="Choose a recording" role="group">
-<button data-key="live" aria-pressed="true">Live</button><button data-key="studio">Studio</button><button data-key="voice">Voice mic</button><button data-key="bass">Bass mic</button>
+<button data-key="live" aria-pressed="true">Live</button><button data-key="studio">Studio</button><button data-key="remix" aria-pressed="false" title="Isolated stems · Acoustic master">Studio II</button><button data-key="voice">Voice mic</button><button data-key="bass">Bass mic</button>
 </div>
+<p id="editionNote" class="fine"></p>
 <div class="wave"><canvas id="waveform" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="233" value="0" step=".01" aria-label="Playback position"></div>
 <div class="times"><span id="elapsed">0:00</span><span id="duration"></span></div>
 <div class="transport">
@@ -40,6 +42,26 @@
 </div>
 <audio id="audio" preload="metadata"></audio><div id="status" role="status"></div>
 </div>
+</section>
+<section id="score" class="wrap">
+<div class="heading"><h2>Score &amp; lyrics</h2>
+<div class="practice">
+<button id="scorePlay" aria-label="Play" disabled><svg><use href="#playIcon"/></svg></button>
+<button id="phrase" aria-pressed="false"><svg><use href="#repeatIcon"/></svg> Loop line</button>
+<button id="scoreSpeed" aria-label="Change playback speed">1×</button>
+</div></div>
+<div class="sheet">
+<div class="sheetTop"><span class="caps" id="sheetTitle"></span><strong id="vocalPitch">Voice —</strong></div>
+<div class="music"><canvas id="staff" aria-hidden="true"></canvas><input id="scoreSeek" type="range" min="0" max="233" step=".02" value="0" aria-label="Position in score"></div>
+<div class="lyrics">
+<button id="backLine" aria-label="Previous line">‹</button>
+<div><button id="nowLine" title="Play from this line"></button><button id="upLine" title="Play next line"></button></div>
+<button id="forwardLine" aria-label="Next line">›</button>
+</div>
+</div>
+<div class="reading"><p class="fine">The red curve follows the voice. Longer strokes mean longer notes. The bass sounds an octave below the staff. Notes and lyric timings are approximate.</p>
+<button id="showLines" aria-expanded="false" aria-controls="allLines">All lyrics +</button></div>
+<div id="allLines" hidden></div>
 </section>
 <section id="bass" class="wrap">
 <div class="heading"><h2>Follow the bass</h2><button id="how" aria-expanded="false" aria-controls="help">How to read it <span>+</span></button></div>
@@ -65,10 +87,10 @@
 <section id="set"><p class="caps rust">The album</p><h2>Track list</h2><div id="tracklist"></div></section>
 <section id="mix"><p class="caps rust">Mix analysis</p><h2 id="mixTitle">Last Christmas</h2>
 <p id="story"></p><button id="cue"></button>
-<div class="legend"><span>Live</span><span>Studio</span></div>
+<div class="legend"><span>Live</span><span id="legendEdition">Studio</span></div>
 <div id="spectrum" role="img"></div>
 <p class="fine">Average energy by frequency band, from low bass to treble. Taller bars indicate more energy.</p>
-<table><thead><tr><th>Master</th><th>Live</th><th>Studio</th></tr></thead><tbody id="metrics"></tbody></table>
+<table><thead><tr><th>Master</th><th>Live</th><th id="tableEdition">Studio</th></tr></thead><tbody id="metrics"></tbody></table>
 <p id="mixNote"></p>
 </section>
 </div></div>

@@ -1,8 +1,12 @@
 # A Very Sami Christmas
 
-**[Play the interactive album](https://sawaizsyed.com/a-very-sami-christmas/)** · [Website and bass analysis guide](docs/website.md)
+**[Play the interactive album](https://sawaizsyed.com/a-very-sami-christmas/)** · [Score, lyrics and analysis guide](docs/website.md)
 
-Switch between live, studio, voice mic and bass mic on all nine songs. Follow the estimated bass line and click a note to replay it. For a first listen, select “Mele Kalikimaka” and choose the banjo solo in Mix analysis.
+Switch between Live, Studio, **Studio II**, Voice mic and Bass mic on all nine songs. Open **Score & lyrics** to follow the vocal pitch, scroll through both staves or loop a line at half speed. Select the first lyric of “Last Christmas” to skip the bass intro. For a quieter comparison, try the opening of “Have Yourself a Merry Little Christmas”.
+
+**[Studio II production notes](docs/studio-ii.md)** · [Measured loudness and peaks](docs/studio-ii-levels.csv)
+
+Studio II combines two separately processed stems with a light acoustic master. The full local album is in `exports/studio-ii/Play.m3u8`. The timing, pitch and fingering guides are estimates drawn from the performance. The lyrics include the live jokes, explicit variations and closing parody.
 
 <img src="artwork/cover.png" width="360" alt="Samantha singing with her upright bass on the illustrated A Very Sami Christmas cover">
 
@@ -64,6 +68,6 @@ The audit writes `exports/audit.csv`. The renderer writes `exports/levels.csv` a
 
 **Archive separately.** Keep a second copy of the complete source directory, including the poster and short tests. A clone alone cannot restore the performance.
 
-## Refresh both editions and the website
+## Refresh the three editions and the website
 
-After preparing the aligned live files above, follow the [studio workflow](docs/studio.md), then run the [tagging and web build steps](docs/website.md#rebuild). The mastering scripts produce intermediate tags. Finish with the tagging pass to restore all credits, artwork and both ZIPs after a rerender.
+After preparing the aligned live files above, follow the [studio workflow](docs/studio.md), then run the [tagging and web build steps](docs/website.md#rebuild). The mastering scripts produce intermediate tags. Finish with the tagging pass to restore all credits, artwork and the first two ZIPs after a rerender. Studio II tags and packages its own files.
