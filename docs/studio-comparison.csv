@@ -1,0 +1,5 @@
+track,cue_s,length_s,live_at_s,studio_at_s,live_band_RMS_dBFS,studio_band_RMS_dBFS
+1,24,16,0,16.5,-26.7,-26.59
+5,19,14,33,47.5,-22.93,-22.71
+6,66,12,62,74.5,-24.07,-27.87
+7,8,12,87,99.5,-23.17,-23.08

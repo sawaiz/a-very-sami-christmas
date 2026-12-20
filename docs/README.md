@@ -64,4 +64,4 @@ Samantha explains the parody around **34:50**. The toast and disclaimer fall out
 1. Compare tracks 04 and 08 against the original mic pair at the flagged overloads. A lower peak on export cannot recover an already flattened waveform.
 2. Decide whether to retain the cough break, adult banter and finale for the intended audience. Listen through the complete cuts before describing any version as clean.
 3. Check the banjo solo, then play 01, 05 and 08 back to back on headphones and a small speaker. Listen for bass notes disappearing, vocal harshness or room sound surging between phrases.
-4. Sign off on names, song titles and the show date. Keep the untouched recording and save a separate project for each edited version.
+4. Sign off on names and song titles. The [phone media](studio.md) dates the show to December 19, 2026. Keep the untouched recording and save a separate project for each edited version.

@@ -1,5 +1,13 @@
 # A Very Sami Christmas
 
+<img src="artwork/cover.png" width="360" alt="Samantha singing with her upright bass on the illustrated A Very Sami Christmas cover">
+
+**[Studio edition](docs/studio.md)** · **[Cover artwork and prompt](artwork/README.md)** · **[Live mix notes](docs/README.md)**
+
+The studio experiment uses the original performance with stronger isolation and tighter tails. Start with `exports/studio/Live then Studio.mp3` for four direct comparisons. Open `exports/studio/Play.m3u8` for all nine mastered cuts, totaling 25:50.83. The MP3s include the front cover. Keep the studio and live playlists in their respective folders.
+
+## Original live edition
+
 Samantha Bank on voice and upright bass, with a guest banjo feature on “Mele Kalikimaka.” Two DJI Mic 3 transmitters captured the set in a busy room. This project turns the six recorder files into **nine live cuts totaling 26:52.95**, plus a pair of aligned, unprocessed tracks for further editing.
 
 **Start with [the listening notes](docs/README.md)** for the medley, guest solo, spoken moments and suggested repairs. [Production instructions](docs/production.md) cover sync, level choices, DAW setup and export checks. These are review mixes. Audience conversation, some adult language and occasional source overloads remain audible.
@@ -28,7 +36,7 @@ Times start at the first sample of TX01 MIC003, also zero in both DAW files. In 
 | 08 | All I Want for Christmas Is You | 30:12.60 | 34:33.00 | 4:20.40 |
 | 09 | I'll Be High for Christmas (parody, working title) | 35:29.70 | 37:22.00 | 1:52.30 |
 
-I identified the songs from the recorded performances and announcements. Samantha introduces the finale as a parody she wrote. Confirm her preferred title, the guest's credit and the show date before using the tags for publication. The flyer says Saturday, December 19 at NACKTKATZE 39. The recorder headers say September 2, 2026. The flyer gives no year, so the exports omit the date.
+I identified the songs from the recorded performances and announcements. Samantha introduces the finale as a parody she wrote. Confirm her preferred title and the guest's credit before publication. The stage photos and phone video date the show to December 19, 2026, consistent with the flyer. The DJI headers say September 2, 2026. The original live exports omit the year, and the studio edition uses 2026.
 
 ## Rebuild from the original import
 

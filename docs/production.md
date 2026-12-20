@@ -17,7 +17,7 @@ Every WAV contains one channel of little-endian 24-bit integer PCM at 48,000 sam
 
 The BWF time reference on each continuation equals the exact number of samples in the preceding performance file. The first performance files each start their own counter at zero. Append the two parts within each mic without a gap, overlap or fade. Using the displayed wall clock to place the parts can introduce an audible error.
 
-**Why these mic assignments?** TX01 has a close, clear voice, breaths and coughs. TX02 emphasizes plucks and low notes. As a cross-check, in the first 15 minutes of the separate 16 kHz analysis copies, the 30–140 Hz band measured about −24.6 dBFS RMS on TX01 and −20.9 on TX02. In the 350–3000 Hz band the readings were −19.6 and −26.3 respectively. These observations and the supplied placement description support the assignments. The filenames alone do not identify placement.
+**Why these mic assignments?** TX01 has a close, clear voice, breaths and coughs. TX02 emphasizes plucks and low notes. As a cross-check, in the first 15 minutes of the separate 16 kHz analysis copies, the 30–140 Hz band measured about −24.6 dBFS RMS on TX01 and −20.9 on TX02. In the 350–3000 Hz band the readings were −19.6 and −26.3 respectively. These observations and the supplied placement description support the assignments. The recordist later confirmed the left top strap and a stand near the bass bridge. See the [photo and timing analysis](studio.md).
 
 ## 2. Establish one clock
 
