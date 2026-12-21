@@ -10,6 +10,7 @@ from scipy import signal, ndimage
 from scipy.io import wavfile
 from scipy.special import expit
 from check import samples
+from tag_live import COVER_JPEG
 from render import ALBUM, ARTIST, OUT, ROOT, RATE, ff, stats, tracks
 
 DEST = OUT/'studio'
@@ -168,7 +169,7 @@ def master(row,number,floors,temp):
     mp3 = DEST/'listen'/(row['name']+'.mp3')
     ff('-i',mix,'-af',f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.78:attack=5:release=90:level=0:latency=1,aresample=48000',
        *meta,'-c:a','pcm_s24le',wav)
-    ff('-i',wav,'-i',COVER,'-map','0:a','-map','1:v','-c:v','mjpeg','-q:v','3',
+    ff('-i',wav,'-i',COVER_JPEG,'-map','0:a','-map','1:v','-c:v','copy',
        '-disposition:v','attached_pic','-metadata:s:v','comment=Cover (front)',
        '-id3v2_version','3',*meta,'-c:a','libmp3lame','-b:a','192k',mp3)
     with wave.open(str(wav)) as w:

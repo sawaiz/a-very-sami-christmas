@@ -4,9 +4,15 @@ import subprocess
 from mutagen.id3 import ID3
 from mutagen.wave import WAVE
 from render import ROOT, OUT, tracks, ALBUM, ARTIST
-from tag_live import DATE, VENUE
+from tag_live import DATE, VENUE, COVER_JPEG
 
 D = ROOT/'docs/album'
+COVER = COVER_JPEG.read_bytes()
+
+
+def check_cover(tags):
+    pictures = tags.getall('APIC')
+    assert len(pictures)==1 and pictures[0].type==3 and pictures[0].data==COVER
 
 
 def check_tags(tags, album, row):
@@ -15,7 +21,7 @@ def check_tags(tags, album, row):
     for key,value in expected.items():
         assert str(tags[key])==value, (key,value)
     assert str(tags['TXXX:VENUE'])==VENUE
-    assert tags.getall('APIC')[0].type==3
+    check_cover(tags)
     assert (['banjo','Anna'] in tags['TMCL'].people)==(row['number']=='06')
 
 
@@ -62,6 +68,8 @@ def check():
                 if (base/'wav').is_dir():
                     assert audio.read_bytes()==(base/'listen'/(row['name']+'.mp3')).read_bytes()
                     check_tags(WAVE(base/'wav'/(row['name']+'.wav')).tags,album,row)
+            else:
+                check_cover(ID3(audio))
         prev=-1
         for t,length,m,s,step,finger in song['notes']:
             assert prev<t<song['live']['duration'] and length>0

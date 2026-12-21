@@ -11,7 +11,7 @@ from scipy.special import expit
 from analyze_bass import display, pcm
 from studio import MICS, ENDS, H, N, process, room, signature, spectrum
 from render import ALBUM, OUT, ROOT, RATE, ff, stats, tracks
-from tag_live import tag, package
+from tag_live import tag, package, COVER_JPEG
 
 DEST = OUT/'studio-ii'
 WEB = ROOT/'docs/album'
@@ -112,7 +112,7 @@ def render(row,n,floors,tmp):
        '-c:a','pcm_s24le',wav)
     ff('-i',wav,'-c:a','libmp3lame','-b:a','192k',mp3)
     for path in [wav,mp3]:
-        tag(path,row,(tmp/'cover.jpg').read_bytes(),tmp,TITLE)
+        tag(path,row,COVER_JPEG.read_bytes(),tmp,TITLE)
     details=display(pcm(wav))
     loud,span,peak=stats(wav)
     encoded=stats(mp3)
@@ -131,7 +131,6 @@ def main():
     data=[]
     with tempfile.TemporaryDirectory(dir=DEST) as d, (DEST/'levels.csv').open('w') as f:
         tmp=Path(d)
-        ff('-i',ROOT/'artwork/cover.png','-frames:v','1','-q:v','3',tmp/'cover.jpg')
         output=csv.writer(f,lineterminator='\n')
         output.writerow(['track','seconds','wav_LUFS','wav_LRA_LU','wav_dBTP','mp3_LUFS','mp3_LRA_LU','mp3_dBTP'])
         for n,r in enumerate(rows,1):

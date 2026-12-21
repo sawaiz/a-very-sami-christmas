@@ -10,6 +10,7 @@ from mutagen.id3 import (ID3, APIC, TIT2, TPE1, TPE2, TALB, TRCK, TPOS, TDRC,
 from mutagen.wave import WAVE
 from render import ALBUM, ARTIST, OUT, ROOT, ff, tracks
 
+COVER_JPEG = ROOT/'docs/album/cover.jpg'
 LIVE = ALBUM+' (Live)'
 VENUE = 'Nacktkatze 39, Berlin, Germany'
 DATE = '2026-12-19'
@@ -68,8 +69,7 @@ def main():
     rows = tracks()
     with tempfile.TemporaryDirectory(dir=OUT) as directory:
         tmp = Path(directory)
-        ff('-i',ROOT/'artwork/cover.png','-frames:v','1','-q:v','3',tmp/'cover.jpg')
-        cover = (tmp/'cover.jpg').read_bytes()
+        cover = COVER_JPEG.read_bytes()
         for row in rows:
             for folder,ext in [('wav','.wav'),('listen','.mp3')]:
                 tag(OUT/folder/(row['name']+ext),row,cover,tmp)
@@ -97,8 +97,7 @@ def studio():
     album = ALBUM+' (Studio Edition)'
     with tempfile.TemporaryDirectory(dir=folder) as directory:
         tmp = Path(directory)
-        ff('-i',ROOT/'artwork/cover.png','-frames:v','1','-q:v','3',tmp/'cover.jpg')
-        cover = (tmp/'cover.jpg').read_bytes()
+        cover = COVER_JPEG.read_bytes()
         for row in rows:
             for sub,ext in [('wav','.wav'),('listen','.mp3')]:
                 tag(folder/sub/(row['name']+ext),row,cover,tmp,album)

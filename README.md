@@ -8,9 +8,9 @@ Switch between Live, Studio, **Studio II**, Voice mic and Bass mic on all nine s
 
 Studio II combines two separately processed stems with a light acoustic master. The full local album is in `exports/studio-ii/Play.m3u8`. The timing, pitch and fingering guides are estimates drawn from the performance. The lyrics include the live jokes, explicit variations and closing parody.
 
-<img src="artwork/cover.png" width="360" alt="Samantha singing with her upright bass on the illustrated A Very Sami Christmas cover">
+<img src="artwork/cover.png" width="360" alt="Concert photograph of Samantha singing and playing upright bass on the A Very Sami Christmas cover">
 
-**[Studio edition](docs/studio.md)** · **[Cover artwork and prompt](artwork/README.md)** · **[Live mix notes](docs/README.md)**
+**[Studio edition](docs/studio.md)** · **[Cover photograph and layout](artwork/README.md)** · **[Live mix notes](docs/README.md)**
 
 The studio experiment uses the original performance with stronger isolation and tighter tails. Start with `exports/studio/Live then Studio.mp3` for four direct comparisons. Open `exports/studio/Play.m3u8` for all nine mastered cuts, totaling 25:50.83. The MP3s include the front cover. Keep the studio and live playlists in their respective folders.
 

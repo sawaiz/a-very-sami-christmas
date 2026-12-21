@@ -74,7 +74,14 @@ function load(i,k,t,playing){
     bass:'Bridge microphone · Upright bass with voice and room spill'
   })[mode];
   pending=null;audio.onloadedmetadata=null;
-  audio.src='album/'+r.id+'-'+mode+'.mp3';
+  audio.src='album/'+r.id+'-'+mode+'.mp3?v=3';
+  if('mediaSession' in navigator && 'MediaMetadata' in window){
+    const edition=document.querySelector('[data-key="'+mode+'"]').textContent;
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title:r.title,artist:'Samantha Bank',album:'A Very Sami Christmas ('+edition+')',
+      artwork:[{src:document.querySelector('.art img').src,sizes:'1500x1500',type:'image/jpeg'}]
+    });
+  }
   audio.defaultPlaybackRate=speed;
   audio.playbackRate=speed;
   visibleNotes=r.notes.filter(n=>n[0]<timeLive(d) && !(index===7 && edited() && n[0]>=59.2 && n[0]<70.58));

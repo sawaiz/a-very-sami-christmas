@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
+from tag_live import COVER_JPEG
 from studio import ALBUM, COVER, ARTIST, OUT, DEST, RATE, ENDS, ff, read, stats, tracks
 
 # Times relative to the live track start. All precede the only internal splice.
@@ -33,7 +34,7 @@ def inspect(row,lev):
                        '-show_format','-show_streams',mp3]))
     tags = info['format']['tags']
     assert tags['artist']==ARTIST and tags['title']==row['title'] and tags['track']==f'{i}/9'
-    assert any(s['disposition']['attached_pic'] and s['width']==s['height']==1254
+    assert any(s['disposition']['attached_pic'] and s['width']==s['height']==1500
                for s in info['streams'])
     assert abs(float(info['format']['duration'])-frames/RATE)<0.1
     print('Checked', name,flush=True)
@@ -62,7 +63,9 @@ def comparison(rows):
     with tempfile.TemporaryDirectory(dir=DEST) as tmp:
         path = Path(tmp)/'sequence.wav'
         wavfile.write(path,RATE,np.concatenate(parts))
-        ff('-i',path,'-c:a','libmp3lame','-b:a','192k',DEST/'Live then Studio.mp3')
+        ff('-i',path,'-i',COVER_JPEG,'-map','0:a','-map','1:v','-c:v','copy',
+           '-disposition:v','attached_pic','-metadata:s:v','comment=Cover (front)',
+           '-c:a','libmp3lame','-b:a','192k',DEST/'Live then Studio.mp3')
 
 
 def package(rows):

@@ -32,6 +32,10 @@ The player maps studio time back to live time before switching sources. Track 08
 
 When Studio II is selected the chart compares it with Live. Otherwise the chart compares Studio with Live. The waveform uses 580 evenly spaced blocks of mean-square energy with a display curve. For the mix chart, Welch averaging uses 8,192-sample blocks and integrates power in eight frequency bands from 35 Hz to 11.2 kHz. Each label is the lower band edge in Hz. Hover for both measurements. The figures under the chart come from the WAV loudness reports. The analysis reflects the different edits and overall gains as well as filtering. A band difference alone cannot isolate audience noise.
 
+## Cover photograph
+
+The [photographic sleeve](../artwork/README.md) uses IMG_4231 from the concert. The player, sharing card, icons and compatible system media controls use the same JPEG as the 45 public streams. To update just the cover, use the artwork refresh instructions. When changing the JPEG, increment the artwork, player script and audio query versions in `index.html` and `player.js` so clients fetch the new files.
+
 ## Rebuild
 
 A public checkout already contains everything needed to run the player. From the repository root, serve the directory over HTTP and open http://127.0.0.1:8417/ in a browser.

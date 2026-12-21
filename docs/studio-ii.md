@@ -6,7 +6,7 @@ Select **Studio II** in the player. Compare the first sung phrase on track 01, t
 
 ## Session files
 
-Run `.venv/bin/python scripts/studio_two.py` after the original studio and web renders. The script needs the aligned 48 kHz DAW pair, original cover, edit list, studio playlist and the dependencies in the build guide. It also regenerates the vocal guide. To reanalyze existing stems alone, run `.venv/bin/python scripts/vocal_guide.py`.
+Run `.venv/bin/python scripts/studio_two.py` after the original studio and web renders. The script needs the aligned 48 kHz DAW pair, [photographic cover files](../artwork/README.md), edit list, studio playlist and the dependencies in the build guide. It also regenerates the vocal guide. To reanalyze existing stems alone, run `.venv/bin/python scripts/vocal_guide.py`.
 
 | Local path inside `exports/studio-ii/` | Contents |
 | --- | --- |

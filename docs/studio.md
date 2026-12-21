@@ -17,7 +17,7 @@ Open `exports/studio/Live then Studio.mp3`. Each cue plays twice, **live first**
 
 The [comparison measurements](studio-comparison.csv) give the 600–4,000 Hz RMS level of each excerpt, including all singing and playing. In a separate check on track 01 from 0:03 to 0:29, before the vocal enters, this band dropped from −35.2 to −53.8 dBFS with the same 1 dB playback compensation. The 40–140 Hz bass band fell by 4.1 dB. The change includes string noise and percussion as well as chatter. These numbers apply only to that passage.
 
-The complete album is in `exports/studio/Play.m3u8`. The `wav/` folder beside it holds 48 kHz, 24-bit mono WAVs. The `listen/` folder holds 192 kb/s MP3s with the [illustrated sleeve](../artwork/cover.png) embedded. Source photos and the full session remain local. The [public player](https://sawaizsyed.com/a-very-sami-christmas/) streams song-length MP3s. The [master report](studio-levels.csv) has the source times, edited durations, loudness ranges and measured true peaks.
+The complete album is in `exports/studio/Play.m3u8`. The `wav/` folder beside it holds 48 kHz, 24-bit mono WAVs. The `listen/` folder holds 192 kb/s MP3s with the [photographic sleeve](../artwork/cover.png) embedded. Source photos and the full session remain local. The [public player](https://sawaizsyed.com/a-very-sami-christmas/) streams song-length MP3s. The [master report](studio-levels.csv) has the source times, edited durations, loudness ranges and measured true peaks.
 
 ## What the camera and venue tell us
 
@@ -41,7 +41,7 @@ All four HEIC files carry December 19, 2026 timestamps, with local times spannin
 
 ## Rebuild and verify
 
-Run the [original preparation steps](../README.md#rebuild-from-the-original-import) first to create the aligned pair and live WAVs. Use the NumPy and SciPy environment from those instructions and keep the PNG in `artwork/`. From the project root run
+Run the [original preparation steps](../README.md#rebuild-from-the-original-import) first to create the aligned pair and live WAVs. Use the NumPy and SciPy environment from those instructions and keep the [two cover files](../artwork/README.md) in place. From the project root run
 
 ```sh
 .venv/bin/python scripts/studio.py
